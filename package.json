@@ -1,19 +1,17 @@
 {
-  "name": "trinh-nang-cap-anh-chan-dung-ai",
+  "name": "trình-nâng-cấp-ảnh-chân-dung-ai",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "start": "serve -s dist"
+    "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "@google/genai": "^1.20.0",
-    "serve": "^14.2.3"
+    "@google/genai": "^1.20.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
