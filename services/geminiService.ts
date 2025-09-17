@@ -66,6 +66,10 @@ export async function generateStudioPortrait(
 
   } catch (error) {
     console.error("Lỗi khi gọi Gemini API:", error);
-    throw new Error("Không thể xử lý ảnh. Vui lòng kiểm tra lại ảnh đầu vào hoặc thử lại sau.");
+    if (error instanceof Error) {
+      // Truyền thông báo lỗi thực tế từ API để giúp chẩn đoán các vấn đề triển khai.
+      throw new Error(`Lỗi từ AI: ${error.message}`);
+    }
+    throw new Error("Không thể xử lý ảnh. Đã xảy ra lỗi không xác định từ API.");
   }
 }
