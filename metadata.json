@@ -1,0 +1,7 @@
+{
+  "name": "Trình Nâng Cấp Ảnh Chân Dung AI",
+  "description": "Sử dụng AI của Google để biến ảnh của bạn thành ảnh chân dung studio chuyên nghiệp chỉ với một cú nhấp chuột. Tải ảnh lên và để AI thực hiện phần còn lại.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
