@@ -67,9 +67,14 @@ export async function generateStudioPortrait(
   } catch (error) {
     console.error("Lỗi khi gọi Gemini API:", error);
     if (error instanceof Error) {
-      // Truyền thông báo lỗi thực tế từ API để giúp chẩn đoán các vấn đề triển khai.
+      // Phát hiện lỗi cụ thể về giới hạn hạn ngạch (quota)
+      if (error.message.includes('429') || error.message.includes('RESOURCE_EXHAUSTED')) {
+        throw new Error("Dịch vụ AI hiện đang quá tải do có nhiều người dùng. Vui lòng thử lại sau vài phút.");
+      }
+      // Đối với các lỗi khác, hiển thị thông báo chung hơn
       throw new Error(`Lỗi từ AI: ${error.message}`);
     }
+    // Xử lý các trường hợp lỗi không xác định
     throw new Error("Không thể xử lý ảnh. Đã xảy ra lỗi không xác định từ API.");
   }
 }
